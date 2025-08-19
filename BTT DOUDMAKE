@@ -1,0 +1,31 @@
+```javascript
+function fetchBTTSMatches() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const url = "https://api-football-v1.p.rapidapi.com/v3/fixtures?next=10";
+  
+  const options = {
+    method: "get",
+    headers: {
+      "X-RapidAPI-Key": "VIRE_API_CLE_LA",
+      "X-RapidAPI-Host": "api-football-v1.p.rapidapi.com"
+    }
+  };
+  
+  const response = UrlFetchApp.fetch(url, options);
+  const data = JSON.parse(response.getContentText());
+
+  const matches = data.response;
+  sheet.clear(); // Netwaye tablo a
+  sheet.appendRow(["Domisil", "Vizitè", "Dat", "BTTS Potansyèl"]);
+
+  matches.forEach(match => {
+    const home = match.teams.home.name;
+    const away = match.teams.away.name;
+    const date = match.fixture.date;
+    
+    sheet.appendRow([home, away, date, "Analiz an fèt"]);
+  });
+}
+```
+
+---
